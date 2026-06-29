@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 融资周报 · 2026.06.22–28</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   THEME — 黑白极简 Monochrome Minimal
+   只用黑 / 白 / 灰；改色动这里
+   =========================================== */
+:root{
+  --paper:#FFFFFF;        /* 画布 */
+  --ink:#141414;          /* 近黑主色 */
+  --ink-2:#6E6E6E;        /* 次级灰 */
+  --fill:#F3F2EE;         /* 浅灰填充块 */
+  --line:#141414;         /* 实线 */
+  --hair:rgba(20,20,20,.16); /* 细发丝线 */
+  --disp:'Source Serif 4','Noto Serif SC',Georgia,serif;
+  --sans:'Manrope','Noto Sans SC',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === viewport-base.css (fixed stage) === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#dddddd}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:#dddddd}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--paper)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--paper)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+@media print{html,body{width:1920px;height:auto;overflow:visible;background:#fff}.deck-viewport{position:static;overflow:visible;background:#fff}.deck-stage{position:static;width:auto;height:auto;transform:none!important}.slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;width:1920px;height:1080px;break-after:page;page-break-after:always}.slide:last-child{break-after:auto;page-break-after:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* === TYPE ROLES === */
+.serif{font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:1.04;color:var(--ink)}
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2)}
+.label{font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.body{font-family:var(--sans);font-weight:500;font-size:26px;line-height:1.6;color:var(--ink)}
+.cjk-loose{line-height:1.12;letter-spacing:.01em}
+
+/* === CHROME === */
+.masthead,.footline{position:absolute;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.masthead{top:60px}.footline{bottom:58px;right:260px}
+.slide-pad{position:absolute;inset:0;padding:92px 128px 78px;display:flex;flex-direction:column}
+
+/* === RULES === */
+.rule{height:2px;background:var(--ink)}
+.hairline{height:1px;background:var(--hair)}
+
+/* === head block === */
+.head{margin-bottom:22px}
+.head .h{font-family:var(--disp);font-weight:700;font-size:70px;line-height:1.08;letter-spacing:0;color:var(--ink)}
+.foot-note{font-family:var(--sans);font-weight:500;font-size:19px;color:var(--ink-2);margin-top:12px;letter-spacing:.01em}
+
+/* === small marks === */
+.flag{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:34px;border:1.5px solid var(--ink);color:var(--ink);font-family:var(--sans);font-weight:800;font-size:20px;padding:0 9px;letter-spacing:.02em}
+.pill{display:inline-flex;align-items:center;border:1.5px solid var(--ink);color:var(--ink);font-family:var(--sans);font-weight:700;font-size:20px;letter-spacing:.08em;padding:6px 16px;text-transform:uppercase}
+
+/* === company table === */
+.tbl{display:flex;flex-direction:column;border-bottom:2px solid var(--ink)}
+.tbl .hd,.tbl .row{display:grid;grid-template-columns:300px 1fr 430px 250px;gap:24px;align-items:center;padding:8px 4px}
+.tbl .hd{border-bottom:2px solid var(--ink);padding-bottom:12px}
+.tbl .row{border-top:1px solid var(--hair)}
+.tbl .row:first-of-type{border-top:none}
+.tbl .hd span{font-family:var(--sans);font-weight:700;font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.co{display:flex;align-items:center;gap:14px}
+.co .nm{font-family:var(--disp);font-weight:700;font-size:29px;color:var(--ink);letter-spacing:0;line-height:1.05}
+.cell-biz{font-family:var(--sans);font-weight:500;font-size:22px;line-height:1.34;color:var(--ink)}
+.cell-inv{font-family:var(--sans);font-weight:600;font-size:21px;line-height:1.34;color:var(--ink-2)}
+.cell-inv b{color:var(--ink);font-weight:800}
+.cell-amt{font-family:var(--disp);font-weight:700;font-size:30px;color:var(--ink);text-align:right;letter-spacing:0}
+.cell-amt small{display:block;font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:.06em;color:var(--ink-2);text-transform:uppercase;margin-top:3px}
+
+/* === stat / box tiles (outline minimal) === */
+.box{border:2px solid var(--ink);padding:34px 34px;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper)}
+.box.fill{background:var(--fill)}
+.box .fig{font-family:var(--disp);font-weight:600;font-size:120px;line-height:.86;letter-spacing:-.02em;color:var(--ink)}
+.box .fig small{font-size:46px}
+.box .cap{font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:12px;color:var(--ink)}
+.box .sub{font-family:var(--sans);font-weight:500;font-size:21px;line-height:1.55;margin-top:14px;color:var(--ink-2)}
+.box .nm{font-family:var(--disp);font-weight:700;font-size:42px;letter-spacing:0;color:var(--ink)}
+/* slide 10 compact rows (5+5) */
+.r10{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:14px 0}
+.r10.bt{border-top:1px solid var(--hair)}
+.n10{font-family:var(--disp);font-weight:700;font-size:28px;color:var(--ink);line-height:1.1}
+.i10{font-family:var(--sans);font-weight:500;font-size:18px;color:var(--ink-2);margin-top:5px;line-height:1.35}
+.a10{font-family:var(--disp);font-weight:700;font-size:24px;color:var(--ink);text-align:right;white-space:nowrap;line-height:1.15}
+.a10 span{display:block;font-family:var(--sans);font-weight:600;font-size:15px;color:var(--ink-2);margin-top:3px;letter-spacing:.04em}
+
+/* === reveal animation === */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.slide.visible .reveal{opacity:1;transform:none}
+.slide.visible .reveal.d1{transition-delay:.10s}
+.slide.visible .reveal.d2{transition-delay:.20s}
+.slide.visible .reveal.d3{transition-delay:.30s}
+.slide.visible .reveal.d4{transition-delay:.40s}
+.slide.visible .reveal.d5{transition-delay:.50s}
+.slide.visible .reveal.d6{transition-delay:.60s}
+.slide.visible .tbl .row{animation:rowin .55s var(--ease) backwards}
+.slide.visible .tbl .row:nth-of-type(2){animation-delay:.16s}
+.slide.visible .tbl .row:nth-of-type(3){animation-delay:.23s}
+.slide.visible .tbl .row:nth-of-type(4){animation-delay:.30s}
+.slide.visible .tbl .row:nth-of-type(5){animation-delay:.37s}
+.slide.visible .tbl .row:nth-of-type(6){animation-delay:.44s}
+.slide.visible .tbl .row:nth-of-type(7){animation-delay:.51s}
+@keyframes rowin{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes wipe{to{transform:scaleX(1)}}
+
+/* === COVER === */
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 96px}
+.cover .ek{font-family:var(--sans);font-weight:700;font-size:24px;letter-spacing:.4em;text-transform:uppercase;color:var(--ink-2);margin-bottom:34px}
+.ornline{display:flex;align-items:center;justify-content:center;gap:28px;margin-bottom:30px}
+.ornline i{display:block;width:200px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:center;animation:wipe 1s .4s var(--ease) forwards}
+.ornline .word{font-family:var(--disp);font-weight:700;font-size:30px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.cover .t1{font-family:var(--disp);font-weight:700;font-size:172px;line-height:.94;letter-spacing:-.02em;color:var(--ink)}
+.cover .t2{font-family:var(--disp);font-weight:700;font-size:96px;letter-spacing:.06em;color:var(--ink);margin-top:10px}
+.cover .csub{font-family:var(--sans);font-weight:600;font-size:29px;letter-spacing:.02em;color:var(--ink-2);margin-top:40px}
+.cover .strip{display:flex;border:2px solid var(--ink);margin-top:54px}
+.cover .strip .c{flex:1;padding:22px 38px;text-align:center;border-right:1px solid var(--hair)}
+.cover .strip .c:last-child{border-right:none}
+.cover .strip .n{font-family:var(--disp);font-weight:600;font-size:54px;color:var(--ink);line-height:1;letter-spacing:0}
+.cover .strip .l{font-family:var(--sans);font-weight:600;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:8px}
+
+/* === section opener (slide 12) === */
+.opener{display:grid;grid-template-columns:660px 1fr;height:100%}
+.opener .num{background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center}
+.opener .num span{font-family:var(--disp);font-weight:600;font-size:430px;line-height:.8;letter-spacing:-.02em}
+.opener .rt{padding:110px 88px;display:flex;flex-direction:column;justify-content:center}
+.opener .item{border-top:2px solid var(--ink);padding-top:22px}
+
+/* edit + pageno */
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+.edit-toggle{position:fixed;top:18px;left:18px;width:52px;height:52px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:10001}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+.edit-toggle.active{background:var(--ink);color:var(--paper)}
+[contenteditable="true"]{outline:1.5px dashed var(--ink-2);outline-offset:3px;cursor:text}
+.pageno{position:fixed;right:30px;bottom:24px;z-index:1000;font-family:var(--sans);font-weight:700;font-size:19px;letter-spacing:.12em;color:var(--ink);border:1.5px solid var(--ink);padding:7px 15px;background:var(--paper)}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+  <!-- ===== 01 COVER ===== -->
+  <section class="slide cover active">
+    <div class="masthead reveal"><span>内容工厂 · AI 情报</span><span>周更 / WEEKLY</span></div>
+    <div class="ek reveal d1">Global AI Funding · Weekly</div>
+    <div class="ornline reveal d2"><i></i><div class="word">本周谁在拿钱</div><i></i></div>
+    <div class="t1 reveal d2">AI Funding</div>
+    <div class="t2 reveal d3 cjk-loose">融资周报</div>
+    <div class="csub reveal d4">2026.06.22 — 06.28　·　全球不限地区　·　谁在拿钱 / 干什么 / 谁投的</div>
+    <div class="strip reveal d5">
+      <div class="c"><div class="n">55+</div><div class="l">公司</div></div>
+      <div class="c"><div class="n">9</div><div class="l">赛道</div></div>
+      <div class="c"><div class="n">720亿+</div><div class="l">本周融资</div></div>
+      <div class="c"><div class="n">3</div><div class="l">最值得拆</div></div>
+    </div>
+    <div class="footline reveal d6"><span>RSS × Claude 情报管线</span><span>2026 · 06 · 28</span></div>
+  </section>
+
+  <!-- ===== 02 大盘 ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">本周大盘 · The Week In Numbers</div><div class="h">一周融资全景</div></div>
+      <div class="rule reveal d1" style="margin:14px 0 36px"></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;flex:1">
+        <div class="box reveal d2"><div class="fig">55<small>+</small></div><div class="cap">家产品公司</div><div class="sub">去重后真实融资公司，已剔基金募资 / 辟谣 / 并购</div></div>
+        <div class="box fill reveal d3"><div class="fig">9</div><div class="cap">大赛道</div><div class="sub">从物理AI到行业应用，覆盖产业链每一层</div></div>
+        <div class="box reveal d4"><div class="fig">720<small>亿+</small></div><div class="cap">本周披露融资</div><div class="sub">含 Baseten 108亿、DeepSeek 传闻 530亿（人民币估算）</div></div>
+        <div class="box fill reveal d5"><div class="fig">3</div><div class="cap">大洲领跑</div><div class="sub">美国 26 · 国产 17 · 欧洲 5 · 其他 7</div></div>
+      </div>
+      <div class="rule reveal d6" style="margin:32px 0 18px"></div>
+      <div class="body reveal d6" style="font-size:27px"><b style="font-weight:800">一句话：</b>美国在做「给 AI 用的工具层」，中国在做「物理 AI 与产业落地」，这是本周最大的结构信号。</div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>02 · 大盘</span></div>
+  </section>
+
+  <!-- ===== 03 赛道分布 ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">按产业链层级 · By Stack Layer</div><div class="h">钱都流向了哪几层</div></div>
+      <div class="tbl reveal d1" style="margin-top:30px;flex:1;justify-content:space-between;padding-bottom:8px">
+        <div class="hd"><span>赛道 / Track</span><span>本周特征</span><span style="text-align:right">家数</span></div>
+        <div class="row" style="grid-template-columns:340px 1fr 220px"><div class="co"><span class="pill">最热</span><div class="nm">物理AI · 机器人</div></div><div class="cell-biz">国产几乎独占，产业资本扎堆</div><div class="cell-amt">8</div></div>
+        <div class="row" style="grid-template-columns:340px 1fr 220px"><div class="co"><span class="pill">数量王</span><div class="nm">Agent 基础设施</div></div><div class="cell-biz">记忆 / 测试 / 安全 / 编排，美国主导</div><div class="cell-amt">12</div></div>
+        <div class="row" style="grid-template-columns:340px 1fr 220px"><div class="co"><div class="nm">推理 · 算力 · 芯片 · 能源</div></div><div class="cell-biz">英伟达生态拼图，大额密集</div><div class="cell-amt">10</div></div>
+        <div class="row" style="grid-template-columns:340px 1fr 220px"><div class="co"><div class="nm">垂直行业应用</div></div><div class="cell-biz">医疗最密集，金融 / 工业次之</div><div class="cell-amt">14</div></div>
+        <div class="row" style="grid-template-columns:340px 1fr 220px"><div class="co"><div class="nm">世界模型 · 3D · 视频</div></div><div class="cell-biz">新冒头，估值给得很高</div><div class="cell-amt">6</div></div>
+        <div class="row" style="grid-template-columns:340px 1fr 220px"><div class="co"><div class="nm">基础模型 · AI 科学</div></div><div class="cell-biz">DeepSeek 巨额，Mirendil 黑马</div><div class="cell-amt">2</div></div>
+      </div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>03 · 赛道分布</span></div>
+  </section>
+
+  <!-- ===== 04 物理AI ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">赛道 01 · 本周最热</div><div class="h">物理 AI · 具身 · 机器人</div><div class="foot-note">7 家里 7 家国产 — 这是本周中国创业者最集中的方向。</div></div>
+      <div class="tbl reveal d1" style="margin-top:14px">
+        <div class="hd"><span>公司 / 国别</span><span>做什么</span><span>领投 / 明星投资方</span><span style="text-align:right">融资</span></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">无界动力</div></div><div class="cell-biz">B端双臂轮式机器人「通用操作大脑」</div><div class="cell-inv"><b>远景科技 · 北京AI基金</b>、红杉中国、高瓴、BV百度</div><div class="cell-amt">14亿+<small>天使</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">临界点</div></div><div class="cell-biz">机器人灵巧手 + 数据闭环（智元关联）</div><div class="cell-inv">头部互联网巨头领投、<b>高瓴</b>、蓝驰、BV百度</div><div class="cell-amt">≈10亿<small>新一轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">正行创新</div></div><div class="cell-biz">姚颂 + 于超，世界动作模型推人形落地</div><div class="cell-inv">正大集团、华勤技术、九安医疗</div><div class="cell-amt">约7亿<small>天使轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">智澄AI</div></div><div class="cell-biz">前华为美研CTO，世界模型 + 人形机器人</div><div class="cell-inv">未披露</div><div class="cell-amt">两月两轮</div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">深度机智</div></div><div class="cell-biz">第一视角行为数据训物理AI基座</div><div class="cell-inv"><b>普华资本 · 云岫资本</b>、中关村资本</div><div class="cell-amt">数亿<small>两月两轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">清研精准</div></div><div class="cell-biz">电动车/电池AI检测，物理AI数据基建</div><div class="cell-inv">北京绿色能源基金、北汽产投</div><div class="cell-amt">数亿<small>B3轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">江行智能</div></div><div class="cell-biz">院士创办，通用跨本体物理AI大脑</div><div class="cell-inv">朝希资本、晶科能源、山东能源</div><div class="cell-amt">数亿<small>C/D轮</small></div></div>
+      </div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>04 · 物理AI</span></div>
+  </section>
+
+  <!-- ===== 05 Agent 基础设施 ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">赛道 02 · 数量最多</div><div class="h">Agent 基础设施</div><div class="foot-note">光「AI 记忆」就 4 家在抢 — 给 agent 卖水的红海正在形成。</div></div>
+      <div class="tbl reveal d1" style="margin-top:14px">
+        <div class="hd"><span>公司 / 国别</span><span>做什么</span><span>领投 / 明星投资方</span><span style="text-align:right">融资</span></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Engram</div></div><div class="cell-biz">企业级 AI 记忆层，降 token 至 1/100（13人）</div><div class="cell-inv"><b>General Catalyst</b>、红杉、Kleiner、Karpathy</div><div class="cell-amt">7亿<small>种子 · 估值43亿</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Supermemory</div></div><div class="cell-biz">给 LLM/agent 的通用 memory API</div><div class="cell-inv">Susa、Browder、<b>Jeff Dean</b> 等天使</div><div class="cell-amt">2200万<small>种子</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Seltz</div></div><div class="cell-biz">为 AI agent 重做的网页搜索引擎</div><div class="cell-inv">Speedinvest、B Capital、贝恩风投</div><div class="cell-amt">9000万<small>种子</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Patronus AI</div></div><div class="cell-biz">造「数字世界」在上线前压测 agent</div><div class="cell-inv"><b>Greenfield</b>、Lightspeed、Datadog</div><div class="cell-amt">3.6亿<small>B轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Coval</div></div><div class="cell-biz">语音 agent 的仿真测试 + 线上监控</div><div class="cell-inv"><b>Norwest</b>、Base10、Twilio、YC</div><div class="cell-amt">2亿<small>A轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Runlayer</div></div><div class="cell-biz">企业 AI agent 治理 + 安全网关</div><div class="cell-inv"><b>Felicis</b>、Khosla Ventures</div><div class="cell-amt">2.2亿<small>A轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">西</span><div class="nm">NeuralTrust</div></div><div class="cell-biz">发现/保护/治理企业内的 AI agent</div><div class="cell-inv">Alstin Capital、Seaya、桑坦德银行</div><div class="cell-amt">1.4亿<small>A轮</small></div></div>
+      </div>
+      <div class="foot-note reveal d2" style="margin-top:14px">另有 MemoraX（约7000万 · 华为系 · 记忆内化进模型）、Sail Research（5.8亿 · 长程agent推理）、Nebulock（1.8亿 · AI安全）、Orthogonal（约3000万 · agent支付编排）。</div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>05 · Agent 基建</span></div>
+  </section>
+
+  <!-- ===== 06 推理 / 算力 ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">赛道 03 · 大额密集</div><div class="h">推理 · 算力 · 芯片 · 能源</div><div class="foot-note">英伟达本周战略投了 3 家 — 它投谁，谁就是算力生态的关键拼图。</div></div>
+      <div class="tbl reveal d1" style="margin-top:14px">
+        <div class="hd"><span>公司 / 国别</span><span>做什么</span><span>领投 / 明星投资方</span><span style="text-align:right">融资</span></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Baseten</div></div><div class="cell-biz">AI 推理部署平台，收入暴增 20 倍</div><div class="cell-inv"><b>Altimeter · Spark</b>、Wellington、Blackbird</div><div class="cell-amt">108亿<small>F轮 · 估值940亿</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Groq</div></div><div class="cell-biz">自研 LPU 推理芯片 + 推理云</div><div class="cell-inv">Disruptive、Infinitum</div><div class="cell-amt">47亿<small>增长轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Upscale AI</div></div><div class="cell-biz">AI 数据中心专用网络互联芯片</div><div class="cell-inv"><b>Premji Invest</b>、英伟达、Salesforce、Tiger</div><div class="cell-amt">14亿<small>A轮 · 估值144亿</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Verse</div></div><div class="cell-biz">为 AI 数据中心做能源基建 / 并网</div><div class="cell-inv"><b>Bessemer</b>、GV、英伟达、Norrsken</div><div class="cell-amt">3.9亿<small>B轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Netris</div></div><div class="cell-biz">帮 AI neocloud / GPU 集群更快上线</div><div class="cell-inv"><b>a16z</b></div><div class="cell-amt">1.1亿<small>A轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">智子芯元</div></div><div class="cell-biz">自动生成优化算子，释放闲置算力</div><div class="cell-inv">武岳峰创投、英诺、首程资本</div><div class="cell-amt">两月两轮</div></div>
+        <div class="row"><div class="co"><span class="flag">阿联酋</span><div class="nm">CNTXT AI</div></div><div class="cell-biz">主权 AI 基建 + 阿拉伯语语音 AI</div><div class="cell-inv">AI71、BlueFive Capital</div><div class="cell-amt">4.3亿<small>A轮</small></div></div>
+      </div>
+      <div class="foot-note reveal d2" style="margin-top:14px">另有 TensorX（约6000万 · 爱尔兰 · 欧洲主权推理 Blackwell）、Reed Semiconductor（7.2亿 · AI 电源芯片）、芯感通（数千万 · 算力中心芯片级感知）。</div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>06 · 推理算力</span></div>
+  </section>
+
+  <!-- ===== 07 生成式 + 模型 ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">赛道 04+05 · 新冒头 / 巨额</div><div class="h">世界模型 · 3D · 视频 · 基础模型</div><div class="foot-note">国货之光在这一层：影眸 Hyper3D 连英伟达都在用。</div></div>
+      <div class="tbl reveal d1" style="margin-top:14px">
+        <div class="hd"><span>公司 / 国别</span><span>做什么</span><span>领投 / 明星投资方</span><span style="text-align:right">融资</span></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">DeepSeek</div></div><div class="cell-biz">开源基础大模型，搅动全球</div><div class="cell-inv">传闻梁文锋个人最大出资、腾讯、IDG（未官宣）</div><div class="cell-amt">530亿<small>传闻 · 估值3600亿+</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Mirendil AI</div></div><div class="cell-biz">前 Anthropic 团队，做 AI 自动跑科研</div><div class="cell-inv"><b>a16z · Kleiner</b> 联合领投、英伟达</div><div class="cell-amt">14亿<small>种子 · 估值72亿</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Odyssey</div></div><div class="cell-biz">世界模型，做可交互 AI 视频</div><div class="cell-inv"><b>Natural Capital</b>、Amazon、AMD、Jeff Dean</div><div class="cell-amt">22亿<small>B轮 · 估值104亿</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">General Intuition</div></div><div class="cell-biz">用游戏录像训练空间推理（给机器人）</div><div class="cell-inv"><b>Khosla</b>、贝索斯、Eric Schmidt</div><div class="cell-amt">23亿<small>A轮 · 估值166亿</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">影眸 Hyper3D</div></div><div class="cell-biz">3D 生成大模型，「国产 3D 版 Anthropic」</div><div class="cell-inv"><b>蓝驰创投</b>、字节跳动、红杉中国种子</div><div class="cell-amt">数亿<small>新一轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">LiblibAI</div></div><div class="cell-biz">AI 图片创作社区（3000万用户）</div><div class="cell-inv"><b>Granite Asia · 腾讯 · 顺为</b>、蚂蚁、红杉</div><div class="cell-amt">约22亿<small>B+</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">Sand AI</div></div><div class="cell-biz">自回归视频生成大模型（类 Sora）</div><div class="cell-inv">经纬、源码、IDG、王慧文家办、百度风投</div><div class="cell-amt">B轮</div></div>
+      </div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>07 · 生成式 / 模型</span></div>
+  </section>
+
+  <!-- ===== 08 垂直行业应用 ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">赛道 06 · 落地为王</div><div class="h">垂直行业应用</div><div class="foot-note">医疗最扎堆（本周 6 家），金融、工业次之。</div></div>
+      <div class="tbl reveal d1" style="margin-top:14px">
+        <div class="hd"><span>公司 / 国别</span><span>做什么</span><span>领投 / 明星投资方</span><span style="text-align:right">融资</span></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Assort Health</div></div><div class="cell-biz">医疗机构语音 agent（预约/分诊/续药）</div><div class="cell-inv"><b>Menlo Ventures</b>、Lightspeed、Felicis</div><div class="cell-amt">8.6亿<small>C轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Trase</div></div><div class="cell-biz">医疗 + 国防强监管行业的合规 agent</div><div class="cell-inv"><b>ARCH Venture</b>、Red Cell Partners</div><div class="cell-amt">7.7亿<small>种子</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Cadence</div></div><div class="cell-biz">受监管 AI 管理老年慢性病护理</div><div class="cell-inv"><b>Spark</b>、Thrive、General Catalyst、Coatue</div><div class="cell-amt">7.2亿<small>C轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">澳</span><div class="nm">Airwallex</div></div><div class="cell-biz">AI 原生金融操作系统（跨境收付）</div><div class="cell-inv"><b>Addition</b>、Baillie Gifford、美国运通</div><div class="cell-amt">23亿<small>H轮 · 估值790亿</small></div></div>
+        <div class="row"><div class="co"><span class="flag">德</span><div class="nm">Taktile</div></div><div class="cell-biz">银行/保险高风险决策自动化</div><div class="cell-inv"><b>高盛 Alternatives</b>、Tiger、Index、YC</div><div class="cell-amt">7.9亿<small>C轮</small></div></div>
+        <div class="row"><div class="co"><span class="flag">美</span><div class="nm">Partly</div></div><div class="cell-biz">汽车零部件基础模型，切美国汽配</div><div class="cell-inv"><b>DST Global</b></div><div class="cell-amt">3.6亿<small>B轮 · 估值36亿</small></div></div>
+        <div class="row"><div class="co"><span class="flag">中</span><div class="nm">科辉智药</div></div><div class="cell-biz">AI + 人工双驱的计算化学药物设计</div><div class="cell-inv"><b>松禾资本</b>、君熠投资</div><div class="cell-amt">近亿<small>A轮</small></div></div>
+      </div>
+      <div class="foot-note reveal d2" style="margin-top:12px">另有 基点起源（数亿 · 工业全要素大模型）、xCures（3.3亿 · 病历清洗）、Prosper AI（2.2亿 · a16z · 医疗AI员工）、Niural（3.7亿 · AI薪酬）、JustAI（1.2亿 · agentic营销）。</div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>08 · 行业应用</span></div>
+  </section>
+
+  <!-- ===== 09 按投资方 ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">资本视角 · Who's Buying</div><div class="h">谁在反复下注</div><div class="foot-note">数字 = 这家机构「本周」投了几家 AI 公司。同一家反复出手的方向，就是它在加注的赛道，对你是风向标。</div></div>
+      <div class="rule reveal d1" style="margin:8px 0 18px"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:18px;flex:1">
+        <div class="box reveal d2"><div><div class="nm" style="font-size:44px;line-height:1.08">Y Combinator</div><div class="cap" style="margin-top:12px">本周出手 6 家</div></div><div class="sub">投了 Coval、Orthogonal、Prosper、Taktile、JustAI、Sazabi，种子层全面撒网。</div></div>
+        <div class="box fill reveal d2"><div><div class="nm" style="font-size:44px;line-height:1.08">a16z</div><div class="cap" style="margin-top:12px">本周出手 3 家</div></div><div class="sub">投了 Prosper（领投）、Mirendil（联合领投）、Netris（领投），横跨医疗 / AI科学 / 算力。</div></div>
+        <div class="box reveal d3"><div><div class="nm" style="font-size:44px;line-height:1.08">Kleiner Perkins</div><div class="cap" style="margin-top:12px">本周出手 3 家</div></div><div class="sub">投了 Engram、Sail（领投A轮）、Mirendil（联合领投），重押 agent + 模型。</div></div>
+        <div class="box fill reveal d3"><div><div class="nm" style="font-size:44px;line-height:1.08">英伟达 NVIDIA</div><div class="cap" style="margin-top:12px">本周出手 3 家</div></div><div class="sub">投了 Upscale、Verse、Mirendil（影眸也在用它），战略卡位算力生态。</div></div>
+        <div class="box reveal d4"><div><div class="nm" style="font-size:44px;line-height:1.08">红杉 全球+中国</div><div class="cap" style="margin-top:12px">本周出手 5 家</div></div><div class="sub">投了 Engram、Sail、影眸、LiblibAI、无界动力，中美两头下注。</div></div>
+        <div class="box fill reveal d4"><div><div class="nm" style="font-size:44px;line-height:1.08">高瓴 / BV百度</div><div class="cap" style="margin-top:12px">共押 2 家</div></div><div class="sub">两家都投了无界动力 + 临界点，国内一线在抢机器人。</div></div>
+      </div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>09 · 活跃资本</span></div>
+  </section>
+
+  <!-- ===== 10 顶级背书 ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">质量信号 · Top-Tier Backing</div><div class="h">最受青睐的 10 家</div><div class="foot-note">看背后有没有顶级机构（a16z / 红杉 / Kleiner / 英伟达）加知名个人天使，能快速判断公司成色。美国、中国各挑 5 家。金额为人民币估算。</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:58px;flex:1;margin-top:14px;margin-bottom:46px">
+        <!-- 美国 5 家 -->
+        <div class="reveal d1" style="display:flex;flex-direction:column">
+          <div class="serif" style="font-size:30px">美国 · 5 家</div>
+          <div class="rule" style="margin:10px 0 4px"></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="r10"><div><div class="n10">Engram</div><div class="i10">红杉 + Kleiner + General Catalyst + Karpathy</div></div><div class="a10">7亿<span>种子 · 估值43亿</span></div></div>
+            <div class="r10 bt"><div><div class="n10">General Intuition</div><div class="i10">Khosla 领投 + 贝索斯、Eric Schmidt</div></div><div class="a10">23亿<span>A轮 · 估值166亿</span></div></div>
+            <div class="r10 bt"><div><div class="n10">Baseten</div><div class="i10">Altimeter + Spark + Wellington + Greylock</div></div><div class="a10">108亿<span>F轮 · 估值940亿</span></div></div>
+            <div class="r10 bt"><div><div class="n10">Mirendil AI</div><div class="i10">a16z + Kleiner 联合领投 + 英伟达</div></div><div class="a10">14亿<span>种子 · 估值72亿</span></div></div>
+            <div class="r10 bt"><div><div class="n10">Odyssey</div><div class="i10">Amazon、AMD + Jeff Dean、Kyle Vogt</div></div><div class="a10">22亿<span>B轮 · 估值104亿</span></div></div>
+          </div>
+        </div>
+        <!-- 中国 5 家 -->
+        <div class="reveal d2" style="display:flex;flex-direction:column">
+          <div class="serif" style="font-size:30px">中国 · 5 家</div>
+          <div class="rule" style="margin:10px 0 4px"></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="r10"><div><div class="n10">LiblibAI</div><div class="i10">腾讯 + 顺为 + 蚂蚁 + 红杉中国</div></div><div class="a10">约22亿<span>B+ 轮</span></div></div>
+            <div class="r10 bt"><div><div class="n10">无界动力</div><div class="i10">远景 + 红杉中国 + 高瓴 + BV百度</div></div><div class="a10">14亿+<span>天使轮</span></div></div>
+            <div class="r10 bt"><div><div class="n10">临界点</div><div class="i10">高瓴 + 蓝驰 + BV百度 + 云锋</div></div><div class="a10">约10亿<span>新一轮 · 机器人</span></div></div>
+            <div class="r10 bt"><div><div class="n10">影眸科技 Hyper3D</div><div class="i10">蓝驰 + 字节跳动 + 红杉中国种子</div></div><div class="a10">数亿<span>新一轮 · 3D生成</span></div></div>
+            <div class="r10 bt"><div><div class="n10">Sand AI</div><div class="i10">经纬 + 源码 + IDG + 百度风投</div></div><div class="a10">B轮<span>视频生成</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>10 · 顶级背书</span></div>
+  </section>
+
+  <!-- ===== 11 思路启发 ===== -->
+  <section class="slide">
+    <div class="slide-pad">
+      <div class="head reveal"><div class="eyebrow">给你的思路 · So What</div><div class="h">从这批里能看出什么</div></div>
+      <div class="reveal d1" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:6px">
+        <div style="display:grid;grid-template-columns:112px 1fr;gap:36px;align-items:baseline">
+          <div class="serif" style="font-size:58px;color:var(--ink-2);line-height:1">01</div>
+          <div><div class="serif" style="font-size:40px;margin-bottom:14px">中美在做完全不同的事</div><div class="body" style="font-size:25px;color:var(--ink-2);line-height:1.55">美国扎堆「给 AI 用的工具层」（记忆 / 测试 / 安全 / 推理），中国扎堆「物理 AI + 产业落地」。这个分叉本身就是一篇好文章。</div></div>
+        </div>
+        <div class="hairline"></div>
+        <div style="display:grid;grid-template-columns:112px 1fr;gap:36px;align-items:baseline">
+          <div class="serif" style="font-size:58px;color:var(--ink-2);line-height:1">02</div>
+          <div><div class="serif" style="font-size:40px;margin-bottom:14px">Agent 配套设施红海正在形成</div><div class="body" style="font-size:25px;color:var(--ink-2);line-height:1.55">光记忆就 4 家（Engram / Supermemory / MemoraX / Aristo），测试有 Patronus / Coval。应用多到需要专门「卖水人」了。</div></div>
+        </div>
+        <div class="hairline"></div>
+        <div style="display:grid;grid-template-columns:112px 1fr;gap:36px;align-items:baseline">
+          <div class="serif" style="font-size:58px;color:var(--ink-2);line-height:1">03</div>
+          <div><div class="serif" style="font-size:40px;margin-bottom:14px">小团队高估值仍是主旋律</div><div class="body" style="font-size:25px;color:var(--ink-2);line-height:1.55">Engram 13人估值43亿、Supermemory 13人、Mirendil 20人估值72亿、Sazabi 10人。「几个人撑起独角兽」是你受众最爱看的角度。</div></div>
+        </div>
+        <div class="hairline"></div>
+        <div style="display:grid;grid-template-columns:112px 1fr;gap:36px;align-items:baseline">
+          <div class="serif" style="font-size:58px;color:var(--ink-2);line-height:1">04</div>
+          <div><div class="serif" style="font-size:40px;margin-bottom:14px">新冒头的小众方向</div><div class="body" style="font-size:25px;color:var(--ink-2);line-height:1.55">世界模型、主权 AI（中东 / 欧洲）、新兴市场语音 AI 基建。还没挤，适合早一步做内容卡位。</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>11 · 思路启发</span></div>
+  </section>
+
+  <!-- ===== 12 最值得拆 ===== -->
+  <section class="slide">
+    <div class="opener">
+      <div class="num reveal"><span>2</span></div>
+      <div class="rt">
+        <div class="eyebrow reveal d1">最值得拆 · Pick To Break Down</div>
+        <div class="serif reveal d2" style="font-size:90px;margin:16px 0 34px">这两个先做</div>
+        <div class="item reveal d3" style="margin-bottom:26px">
+          <div class="nm" style="font-family:var(--disp);font-weight:900;font-size:44px;color:var(--ink)">Engram / Supermemory</div>
+          <div class="body" style="font-size:25px;margin-top:10px">AI 记忆赛道。13 人公司、概念好懂、能延伸到「为什么 AI 需要记忆」。特别适合小红书拆解。</div>
+        </div>
+        <div class="item reveal d4">
+          <div class="nm" style="font-family:var(--disp);font-weight:900;font-size:44px;color:var(--ink)">影眸科技 Hyper3D</div>
+          <div class="body" style="font-size:25px;margin-top:10px">国产、3D 生成、连英伟达都在用，有「国货之光」叙事。适合做有情绪的拆解。</div>
+        </div>
+      </div>
+    </div>
+    <div class="footline"><span>AI 融资周报</span><span>12 · 最值得拆</span></div>
+  </section>
+
+  <!-- ===== 13 CLOSING ===== -->
+  <section class="slide cover">
+    <div class="masthead reveal"><span>内容工厂 · AI 情报</span><span>下周见 / NEXT WEEK</span></div>
+    <div class="ek reveal d1">Method & Sources</div>
+    <div class="ornline reveal d2"><i></i><div class="word">怎么来的</div><i></i></div>
+    <div class="t2 reveal d3 cjk-loose" style="font-size:82px">RSS 采集 × Claude 查证</div>
+    <div class="csub reveal d4" style="max-width:1320px;line-height:1.65">脚本抓 Google News / TechCrunch / Crunchbase（含中文源）→ Claude 提取公司、查国别 / 人数 / 投资方、写详细介绍 → 按赛道分组 + 分类总结。<br>诚实标注：DeepSeek 投资方为传闻未官宣；General Intuition 部分来源指本轮完成于年初。</div>
+    <div class="csub reveal d5" style="font-weight:800;color:var(--ink);margin-top:30px">下次说一句「跑一下 AI 融资」即可生成新一期</div>
+    <div class="footline reveal d6"><span>技能库 / AI融资追踪</span><span>2026 · 06 · 28</span></div>
+  </section>
+
+</main>
+</div>
+
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="编辑模式 (E)">✎</button>
+<div class="pageno" id="pageno">01 / 13</div>
+
+<script>
+/* === SLIDE CONTROLLER === */
+class Deck{
+  constructor(){this.slides=[...document.querySelectorAll('.slide')];this.i=0;this.stage=document.getElementById('deckStage');
+    this.scale();addEventListener('resize',()=>this.scale());this.keys();this.touch();this.wheel();this.show(0);}
+  scale(){const f=Math.min(innerWidth/1920,innerHeight/1080);this.stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`;}
+  show(n){this.i=Math.max(0,Math.min(n,this.slides.length-1));
+    this.slides.forEach((s,k)=>{s.classList.toggle('active',k===this.i);s.classList.toggle('visible',k===this.i);});
+    document.getElementById('pageno').textContent=String(this.i+1).padStart(2,'0')+' / '+String(this.slides.length).padStart(2,'0');}
+  next(){this.show(this.i+1)}prev(){this.show(this.i-1)}
+  keys(){addEventListener('keydown',e=>{if(e.target.getAttribute&&e.target.getAttribute('contenteditable')==='true')return;
+    if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();this.next();}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();this.prev();}});}
+  wheel(){let lock=false;addEventListener('wheel',e=>{if(lock||Math.abs(e.deltaY)<24)return;lock=true;e.deltaY>0?this.next():this.prev();setTimeout(()=>lock=false,650);},{passive:true});}
+  touch(){let x0=0,y0=0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+    addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>50){dx<0?this.next():this.prev();}},{passive:true});}
+}
+const deck=new Deck();
+
+/* === INLINE EDITING：左上角悬停或按 E；Ctrl/Cmd+S 导出 === */
+const editor={isActive:false,toggle(){this.isActive=!this.isActive;document.getElementById('editToggle').classList.toggle('active',this.isActive);
+  document.querySelectorAll('.serif,.body,.nm,.cell-biz,.cell-inv,.cell-amt,.cap,.sub,.eyebrow,.h,.foot-note,.csub,.t1,.t2,.word,.label').forEach(el=>el.setAttribute('contenteditable',this.isActive));}};
+const hz=document.querySelector('.edit-hotzone'),bt=document.getElementById('editToggle');let ht=null;
+hz.addEventListener('mouseenter',()=>{clearTimeout(ht);bt.classList.add('show');});
+hz.addEventListener('mouseleave',()=>{ht=setTimeout(()=>{if(!editor.isActive)bt.classList.remove('show');},400);});
+bt.addEventListener('mouseenter',()=>clearTimeout(ht));
+bt.addEventListener('mouseleave',()=>{ht=setTimeout(()=>{if(!editor.isActive)bt.classList.remove('show');},400);});
+bt.addEventListener('click',()=>editor.toggle());hz.addEventListener('click',()=>editor.toggle());
+addEventListener('keydown',e=>{if((e.key==='e'||e.key==='E')&&e.target.getAttribute('contenteditable')!=='true')editor.toggle();
+  if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AI融资周报-2026-06-28.html';a.click();}});
+</script>
+</body>
+</html>
